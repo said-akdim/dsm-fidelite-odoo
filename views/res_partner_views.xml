@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="res_partner_view_form_dsm" model="ir.ui.view">
+    <field name="name">res.partner.form.dsm</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <notebook position="inside">
+        <page string="Carte DSM" name="dsm_fidelite">
+
+          <!-- IMAGE CARTE FIDELITE -->
+          <div style="text-align:center; margin-bottom:16px;">
+            <div style="display:inline-block; background:linear-gradient(135deg,#05102A,#0A2463,#1A3A8A); border-radius:20px; padding:24px 32px; color:white; min-width:340px; box-shadow:0 8px 32px rgba(0,0,0,0.3);">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+                <div>
+                  <div style="font-size:22px; color:#FFD080; letter-spacing:4px; font-weight:bold;">DSM</div>
+                  <div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:3px;">LIBRAIRIE · FIDELITE</div>
+                </div>
+                <field name="dsm_niveau" widget="badge"
+                  decoration-warning="dsm_niveau == 'bronze'"
+                  decoration-info="dsm_niveau == 'silver'"
+                  decoration-success="dsm_niveau == 'gold'"
+                  decoration-primary="dsm_niveau == 'platine'"/>
+              </div>
+              <div style="font-size:18px; color:white; margin-bottom:4px;">
+                <field name="name" readonly="1" style="color:white; background:transparent; border:none; font-size:18px;"/>
+              </div>
+              <div style="font-size:11px; color:rgba(255,255,255,0.4); margin-bottom:16px;">
+                Membre depuis <field name="dsm_membre_depuis" readonly="1" style="color:rgba(255,255,255,0.4); background:transparent; border:none;"/>
+              </div>
+              <div style="margin-bottom:8px;">
+                <div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:1px;">POINTS FIDELITE</div>
+                <div style="font-size:36px; color:#FFD080; font-weight:bold;">
+                  <field name="dsm_points" readonly="1" style="color:#FFD080; background:transparent; border:none; font-size:36px; font-weight:bold;"/>
+                </div>
+              </div>
+              <div style="background:rgba(0,0,0,0.3); border-radius:99px; height:6px; margin-bottom:12px; overflow:hidden;">
+                <div style="height:6px; background:linear-gradient(90deg,#F5A623,#FFD080); border-radius:99px; width:67%;"/>
+              </div>
+              <div style="display:flex; justify-content:space-between; border-top:1px solid rgba(255,255,255,0.1); padding-top:10px; margin-top:4px;">
+                <div style="font-size:14px; color:white; letter-spacing:4px; font-weight:bold;">
+                  •••• •••• ••••
+                  <field name="dsm_num_carte" readonly="1" style="color:white; background:transparent; border:none; font-size:14px; letter-spacing:4px; font-weight:bold;"/>
+                </div>
+                <div style="font-size:9px; color:rgba(255,255,255,0.4); letter-spacing:2px;">FIDELITE</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INFOS CARTE -->
+          <group string="Informations carte" col="4">
+            <field name="dsm_points"/>
+            <field name="dsm_niveau"/>
+            <field name="dsm_solde" string="Solde (DH)"/>
+            <field name="dsm_num_carte"/>
+            <field name="dsm_genre_favori"/>
+            <field name="dsm_auteur_favori"/>
+            <field name="dsm_date_naissance"/>
+            <field name="dsm_membre_depuis"/>
+          </group>
+
+          <!-- BOUTON AJOUTER POINTS -->
+          <div style="margin:12px 0;">
+            <button name="action_ajouter_points"
+              string="Ajouter des points manuellement"
+              type="object"
+              class="btn-primary"
+              icon="fa-plus"/>
+          </div>
+
+          <!-- HISTORIQUE DES ACHATS -->
+          <separator string="Historique des points et achats"/>
+          <field name="dsm_historique_ids" readonly="1">
+            <list string="Historique" decoration-success="type == 'achat'" decoration-info="type == 'bonus'" decoration-warning="type == 'anniversaire'">
+              <field name="date"/>
+              <field name="type"/>
+              <field name="description"/>
+              <field name="points"/>
+              <field name="points_avant"/>
+              <field name="points_apres"/>
+              <field name="sale_order_id"/>
+            </list>
+          </field>
+
+          <!-- NOTIFICATIONS -->
+          <separator string="Notifications envoyees a ce client"/>
+          <field name="dsm_notification_ids" readonly="1">
+            <list string="Notifications">
+              <field name="date_creation"/>
+              <field name="titre"/>
+              <field name="message"/>
+              <field name="type"/>
+              <field name="lu"/>
+            </list>
+          </field>
+
+        </page>
+      </notebook>
+    </field>
+  </record>
+</odoo>

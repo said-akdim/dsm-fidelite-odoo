@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_dsm_historique,dsm.historique.points,model_dsm_historique_points,,1,1,1,1
+access_dsm_notification,dsm.notification,model_dsm_notification,,1,1,1,1
+access_dsm_wizard,dsm.ajout.points.wizard,model_dsm_ajout_points_wizard,,1,1,1,1
